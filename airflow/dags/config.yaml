@@ -1,0 +1,9 @@
+lake_root: /opt/airflow/data_lake
+api:
+  base_url: "https://api.openbrewerydb.org/v1/breweries"
+  per_page: 200
+  max_pages: 100    # safety cap
+task:
+  bronze_output_dir: "bronze/openbrewerydb"
+  silver_output_dir: "silver/openbrewerydb"
+  gold_output_dir: "gold/openbrewerydb/agg_breweries_by_type_and_location"

@@ -1,0 +1,18 @@
+# Pacotes essenciais
+requests==2.31.0
+PyYAML==6.0.1
+
+# Spark para transformação em Silver/Gold
+pyspark==3.5.1
+
+# Airflow (para orquestração)
+apache-airflow==2.9.2
+apache-airflow-providers-apache-spark==4.4.0
+apache-airflow-providers-docker==3.8.0
+
+# Testes
+pytest==8.3.2
+
+# Qualidade e formatação
+black==24.8.0
+flake8==7.1.1
