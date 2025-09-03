@@ -19,7 +19,6 @@ def main(exec_date: str):
           .agg(F.countDistinct("id").alias("brewery_count"))
     )
 
-    # Optional: small DQ guardrail
     if agg.count() == 0:
         raise ValueError("Gold aggregate is empty; aborting.")
 

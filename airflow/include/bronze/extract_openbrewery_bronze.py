@@ -1,7 +1,6 @@
 import os, json, requests, argparse, yaml
 
 CONF_PATH = "/opt/airflow/dags/config.yaml"
-# CONF_PATH = "./airflow/dags/config.yaml"
 
 def extract(exec_date: str):
     with open(CONF_PATH) as f:

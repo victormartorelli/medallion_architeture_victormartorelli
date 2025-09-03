@@ -4,6 +4,7 @@ import pandas as pd
 CONF_PATH = "/opt/airflow/dags/config.yaml"
 
 def read_ndjson(path_glob: str) -> pd.DataFrame:
+    """Read NDJSON files from a glob pattern and return as DataFrame"""
     paths = sorted(glob.glob(path_glob))
     print(f"Looking for files: {path_glob}")
     print(f"Found {len(paths)} files: {paths}")
@@ -11,12 +12,12 @@ def read_ndjson(path_glob: str) -> pd.DataFrame:
     if not paths:
         raise FileNotFoundError(f"No files found for {path_glob}")
 
-    # Concatena todos os JSONL em um único DataFrame
     dfs = [pd.read_json(p, lines=True) for p in paths]
     df = pd.concat(dfs, ignore_index=True)
     return df
 
 def main(exec_date: str):
+    """Main function to transform bronze data to silver"""
     with open(CONF_PATH) as f:
         conf = yaml.safe_load(f)
 
@@ -32,17 +33,15 @@ def main(exec_date: str):
 
     df = read_ndjson(os.path.join(bronze_dir, "*.jsonl"))
 
-    print("Schema lido:")
+    print("Read schema:")
     print(df.dtypes)
-    print("Exemplo de dados:")
+    print("Data sample:")
     print(df.head())
-    # Corrige postal_code
     df = df.astype(str).fillna("N/A")
-    # Salva em Parquet (precisa do pyarrow ou fastparquet instalado)
     out_path = os.path.join(silver_dir, "data.parquet")
     df.to_parquet(out_path, index=False)
 
-    print(f"Parquet salvo em: {out_path}")
+    print(f"Parquet saved at: {out_path}")
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
