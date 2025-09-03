@@ -78,23 +78,14 @@ with DAG(
         task_id="extract_to_bronze",
         python_callable=extract_to_bronze,
     )
-
-    t_silver = SparkSubmitOperator(
+    t_silver = PythonOperator(
         task_id="bronze_to_silver",
-        application="/opt/airflow/jobs/silver/bronze_to_silver.py",
-        conn_id="spark_default",  # você pode criar a conexão no Airflow UI
-        conf={"spark.master": "spark://spark-master:7077"},
-        application_args=["{{ ds }}"]
+        python_callable=bronze_to_silver,
     )
-
-    t_gold = SparkSubmitOperator(
+    t_gold = PythonOperator(
         task_id="silver_to_gold",
-        application="/opt/airflow/jobs/gold/silver_to_gold.py",
-        conn_id="spark_default",
-        conf={"spark.master": "spark://spark-master:7077"},
-        application_args=["{{ ds }}"]
+        python_callable=silver_to_gold,
     )
-
 
     t_dq = PythonOperator(
         task_id="dq_checks",
