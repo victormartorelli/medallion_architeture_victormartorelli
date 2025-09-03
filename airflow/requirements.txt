@@ -16,3 +16,4 @@ pytest==8.3.2
 # Qualidade e formatação
 black==24.8.0
 flake8==7.1.1
+
