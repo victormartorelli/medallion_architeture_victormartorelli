@@ -3,6 +3,12 @@ FROM apache/airflow:2.9.2
 # Instalar pacotes Python PRIMEIRO (como usuário airflow)
 USER airflow
 
+# Copiar requirements.txt e instalar dependências
+COPY --chown=airflow:airflow airflow/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt && \
+    rm /tmp/requirements.txt
+
+# Instalar pacotes adicionais específicos
 RUN pip install --no-cache-dir \
     pyspark==3.5.0 \
     requests \
@@ -23,7 +29,6 @@ RUN apt-get update && \
 # Configurar JAVA_HOME de forma mais compatível
 ENV JAVA_HOME=/usr/lib/jvm/default-java
 ENV PATH=$JAVA_HOME/bin:$PATH
-
 
 # Criar diretório data_lake com permissões corretas
 RUN mkdir -p /opt/airflow/data_lake && \
